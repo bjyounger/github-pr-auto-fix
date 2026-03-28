@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GitHub PR Auto-Fix Plugin Configuration",
+  "description": "Configuration for the GitHub PR Auto-Fix OpenClaw Plugin",
+  "type": "object",
+  "properties": {
+    "githubWebhookSecret": {
+      "type": "string",
+      "description": "GitHub App/Webhook secret for verifying webhook requests",
+      "examples": [
+        "your-webhook-secret-here"
+      ]
+    },
+    "githubToken": {
+      "type": "string",
+      "description": "GitHub Personal Access Token or App Token for API calls",
+      "examples": [
+        "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ]
+    },
+    "debug": {
+      "type": "boolean",
+      "description": "Enable debug logging",
+      "default": false
+    },
+    "autoFix": {
+      "type": "object",
+      "description": "Auto-fix behavior configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Enable/disable auto-fix functionality",
+          "default": true
+        },
+        "maxRetries": {
+          "type": "number",
+          "description": "Maximum number of fix attempts for a single PR",
+          "default": 3
+        },
+        "timeoutMs": {
+          "type": "number",
+          "description": "Timeout for fix tasks in milliseconds",
+          "default": 1800000
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "description": "Review comment handling configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Enable/disable review comment handling",
+          "default": true
+        },
+        "autoApprove": {
+          "type": "boolean",
+          "description": "Automatically approve after fixing review comments",
+          "default": false
+        },
+        "skipBotComments": {
+          "type": "boolean",
+          "description": "Skip comments from bot accounts",
+          "default": true
+        }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "description": "Filters for limiting which PRs to process",
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "description": "List of repositories to process (empty = all)",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            ["owner/repo1", "owner/repo2"]
+          ]
+        },
+        "branches": {
+          "type": "array",
+          "description": "List of branches to process (empty = all)",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            ["main", "develop"]
+          ]
+        },
+        "excludeLabels": {
+          "type": "array",
+          "description": "Skip PRs with these labels",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            ["no-auto-fix", "wip"]
+          ]
+        }
+      }
+    },
+    "notifications": {
+      "type": "object",
+      "description": "Notification configuration",
+      "properties": {
+        "commentOnFix": {
+          "type": "boolean",
+          "description": "Post a comment when fix is applied",
+          "default": true
+        },
+        "commentOnFailure": {
+          "type": "boolean",
+          "description": "Post a comment when fix fails",
+          "default": true
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "description": "State management configuration",
+      "properties": {
+        "cleanupAfterMs": {
+          "type": "number",
+          "description": "Clean up state files older than this (ms)",
+          "default": 604800000
+        }
+      }
+    }
+  },
+  "required": ["githubWebhookSecret", "githubToken"],
+  "examples": [
+    {
+      "githubWebhookSecret": "my-secret-key",
+      "githubToken": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "debug": false,
+      "autoFix": {
+        "enabled": true,
+        "maxRetries": 3,
+        "timeoutMs": 1800000
+      },
+      "review": {
+        "enabled": true,
+        "autoApprove": false,
+        "skipBotComments": true
+      },
+      "filters": {
+        "repositories": [],
+        "branches": [],
+        "excludeLabels": ["no-auto-fix"]
+      },
+      "notifications": {
+        "commentOnFix": true,
+        "commentOnFailure": true
+      }
+    }
+  ]
+}

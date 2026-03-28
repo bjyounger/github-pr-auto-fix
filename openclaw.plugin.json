@@ -1,0 +1,29 @@
+{
+  "id": "github-pr-auto-fix",
+  "name": "GitHub PR Auto-Fix",
+  "version": "1.0.0",
+  "description": "自动修复 GitHub PR 的 CI 失败和 Review 评论",
+  "openclaw": {
+    "extensions": ["./plugin.ts"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "githubWebhookSecret": {
+        "type": "string",
+        "description": "GitHub Webhook secret"
+      },
+      "githubToken": {
+        "type": "string",
+        "description": "GitHub Personal Access Token"
+      },
+      "debug": {
+        "type": "boolean",
+        "description": "Enable debug logging",
+        "default": false
+      }
+    },
+    "required": ["githubWebhookSecret", "githubToken"]
+  }
+}

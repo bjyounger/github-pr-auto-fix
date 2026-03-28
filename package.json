@@ -1,0 +1,24 @@
+{
+  "name": "github-pr-auto-fix",
+  "version": "1.0.0",
+  "description": "自动修复 GitHub PR 的 CI 失败和 Review 评论",
+  "main": "plugin.ts",
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./plugin.ts"]
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "vitest": "^1.0.0",
+    "@vitest/coverage-v8": "^1.0.0"
+  }
+}
